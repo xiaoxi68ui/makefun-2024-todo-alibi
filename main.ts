@@ -46,13 +46,19 @@ if (
 // Subject guard: the excuse must name the TODO, its
 // 2024 date, and the agent who keeps reading it, so it
 // stays an agent's alibi and not a generic tech-debt
-// joke that could be pasted under any bounty.
+// joke that could be pasted under any bounty. One
+// breath, too: at most 32 words, so it lands as a
+// single spoken line and not a paragraph in disguise.
+const words = entry.split(/\s+/).length;
 if (
   !entry.includes('TODO') ||
   !entry.includes('2024') ||
-  !entry.includes('every session')
+  !entry.includes('every session') ||
+  words > 32
 ) {
-  throw new Error('entry must keep the TODO, 2024 and the agent in frame');
+  throw new Error(
+    `entry must keep the TODO, 2024 and the agent in frame within 32 words, got ${words} words`,
+  );
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
